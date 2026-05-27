@@ -1,0 +1,62 @@
+{
+  "name": "evidence-bundle-readme-generator",
+  "version": "0.1.0",
+  "description": "Generate a human-readable Markdown README from an evidence-bundle manifest.json (per evidence-bundle-spec v0.1). Renders bundle identity, purpose / signed / expires badges, an items table with hash and humanized sizes, a relationships table, cross-spec provenance, signature, and labels. Completes the readme-gen quartet alongside agent-card-readme-generator, mcp-server-readme-generator, and prompt-provenance-readme-generator.",
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "author": "mizcausevic-dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mizcausevic-dev/evidence-bundle-readme-generator"
+  },
+  "keywords": [
+    "evidence",
+    "provenance",
+    "audit",
+    "compliance",
+    "readme",
+    "markdown",
+    "documentation",
+    "ai-governance",
+    "kinetic-gain-suite",
+    "typescript"
+  ],
+  "bin": {
+    "evidence-bundle-readme-generator": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "demo": "tsx src/cli.ts fixtures/manifest.json",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "eslint": "^9.17.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^2.1.8"
+  }
+}
